@@ -24,6 +24,17 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         this.usuarioRepository = usuarioRepository;
     }
 
+    // NOVA FUNÇÃO: Evita que o filtro rode para rotas públicas
+    @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+        String path = request.getRequestURI();
+        return path.startsWith("/swagger-ui")
+                || path.startsWith("/v3/api-docs")
+                || path.equals("/")
+                || path.equals("/favicon.ico")
+                || path.startsWith("/auth/"); // Libera login e registro também
+    }
+
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -33,19 +44,24 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String token = extrairToken(request);
 
         if (token != null && !token.isBlank()) {
-            String email = tokenService.getSubject(token);
+            try {
+                String email = tokenService.getSubject(token);
 
-            if (email != null && !email.isBlank()) {
-                var usuario = usuarioRepository.findByEmail(email);
+                if (email != null && !email.isBlank()) {
+                    var usuario = usuarioRepository.findByEmail(email);
 
-                if (usuario != null) {
-                    var authentication = new UsernamePasswordAuthenticationToken(
-                            usuario,
-                            null,
-                            usuario.getAuthorities()
-                    );
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    if (usuario != null) {
+                        var authentication = new UsernamePasswordAuthenticationToken(
+                                usuario,
+                                null,
+                                usuario.getAuthorities()
+                        );
+                        SecurityContextHolder.getContext().setAuthentication(authentication);
+                    }
                 }
+            } catch (Exception e) {
+                // Se o token for inválido, limpa o contexto para garantir o 403 correto em rotas privadas
+                SecurityContextHolder.clearContext();
             }
         }
 
@@ -55,7 +71,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     private String extrairToken(HttpServletRequest request) {
         String authHeader = request.getHeader("Authorization");
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
-            return authHeader.substring(7); // Remove o prefixo "Bearer "
+            return authHeader.substring(7);
         }
         return null;
     }
