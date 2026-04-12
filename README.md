@@ -35,13 +35,7 @@ O sistema identifica e disponibiliza alimentos próximos da data de vencimento, 
 ---
 
 ## Arquitetura da Solução
-
-> **Como adicionar a imagem da arquitetura:**
-> 1. Salve o print da sua arquitetura como `arquitetura.png`
-> 2. Coloque o arquivo na raiz do repositório (mesma pasta do README.md)
-> 3. A imagem aparecerá automaticamente abaixo
-
-<img src="arquitetura.png" width="100%" alt="Diagrama de Arquitetura Macro - Foodly BackEnd" />
+<img src="https://github.com/user-attachments/assets/f582da32-5a9c-4a34-b2c5-a3ced88347a0" width="100%" alt="Diagrama de Arquitetura Macro - Foodly BackEnd" />
 
 **Componentes:**
 - **Usuário/Swagger UI** — acessa a API via HTTPS :443
@@ -52,10 +46,6 @@ O sistema identifica e disponibiliza alimentos próximos da data de vencimento, 
 ---
 
 ## Vídeo de Demonstração
-
-> **Como adicionar o link do vídeo:**
-> Substitua o link abaixo pelo link do seu vídeo no YouTube ou Google Drive
-
 [![Vídeo de Demonstração](https://img.youtube.com/vi/Pw7cYdz6M4U/hqdefault.jpg)](https://youtu.be/Pw7cYdz6M4U?si=o66Hw6IWJjr8cy-p)
 
 ---
@@ -335,7 +325,7 @@ Informe o `id` retornado no POST. Retorna status 200 OK.
 
 ---
 
-### Bônus — Consulta de CEP
+### Consulta de CEP
 
 #### GET /usuarios/cep/{cep}
 
