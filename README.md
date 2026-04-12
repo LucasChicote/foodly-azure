@@ -56,7 +56,7 @@ O sistema identifica e disponibiliza alimentos próximos da data de vencimento, 
 > **Como adicionar o link do vídeo:**
 > Substitua o link abaixo pelo link do seu vídeo no YouTube ou Google Drive
 
-🔗 [Clique aqui para assistir ao vídeo de demonstração](SEU_LINK_DO_VIDEO_AQUI)
+[![Vídeo de Demonstração](https://img.youtube.com/vi/Pw7cYdz6M4U/hqdefault.jpg)](https://youtu.be/Pw7cYdz6M4U?si=o66Hw6IWJjr8cy-p)
 
 ---
 
