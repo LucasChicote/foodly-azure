@@ -41,7 +41,7 @@ O sistema identifica e disponibiliza alimentos próximos da data de vencimento, 
 > 2. Coloque o arquivo na raiz do repositório (mesma pasta do README.md)
 > 3. A imagem aparecerá automaticamente abaixo
 
-![Arquitetura da Solução](arquitetura.png)
+<img src="arquitetura.png" width="100%" alt="Diagrama de Arquitetura Macro - Foodly BackEnd" />
 
 **Componentes:**
 - **Usuário/Swagger UI** — acessa a API via HTTPS :443
